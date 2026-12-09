@@ -36,6 +36,14 @@ Docker上のテスト用MySQL 8.4にマイグレーションを適用し、DBの
 
 連動削除の確認は、同じMySQL環境で機能テストを実行して兼ねることができる。
 
+DB制約のテストは、専用の `quick_memo_test` に接続して実行する。開発用の `app` を起動した状態で、次のコマンドを使う。
+
+```sh
+docker compose up -d --wait db-test
+docker compose exec -T -e DB_CONNECTION=mysql -e DB_HOST=db-test -e DB_DATABASE=quick_memo_test app php artisan migrate --no-interaction
+docker compose exec -T -e DB_CONNECTION=mysql -e DB_HOST=db-test -e DB_DATABASE=quick_memo_test app php artisan test --group=mysql
+```
+
 ## 05 非機能テスト
 
 | 項目 | 確認方法 |

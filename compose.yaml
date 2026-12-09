@@ -32,6 +32,23 @@ services:
       timeout: 5s
       retries: 12
       start_period: 30s
+  db-test:
+    image: mysql:8.4
+    profiles:
+      - test
+    environment:
+      MYSQL_DATABASE: quick_memo_test
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--protocol=tcp", "--host=127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 120s
 
 volumes:
   mysql-data:
