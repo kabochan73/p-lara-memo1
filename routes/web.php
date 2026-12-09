@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\NoteController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/notes');
@@ -13,6 +14,14 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::view('/notes', 'notes.index')->name('notes.index');
+    Route::get('/notes', [NoteController::class, 'index'])->name('notes.index');
+    Route::get('/notes/create', [NoteController::class, 'create'])->name('notes.create');
+    Route::post('/notes', [NoteController::class, 'store'])->name('notes.store');
+    Route::get('/notes/{note}/edit', [NoteController::class, 'edit'])
+        ->can('update', 'note')->name('notes.edit');
+    Route::patch('/notes/{note}', [NoteController::class, 'update'])
+        ->can('update', 'note')->name('notes.update');
+    Route::delete('/notes/{note}', [NoteController::class, 'destroy'])
+        ->can('delete', 'note')->name('notes.destroy');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
