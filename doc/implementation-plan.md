@@ -14,7 +14,7 @@
 
 ## 進捗
 
-- [ ] 01 Docker開発環境
+- [x] 01 Docker開発環境
 - [ ] 02 DBとモデル
 - [ ] 03 登録・ログイン・ログアウト
 - [ ] 04 メモ一覧と基本操作
@@ -30,10 +30,10 @@
 
 ### 01 Docker開発環境
 
-- [ ] **01-01 PHP・Composer環境** — Docker ComposeでPHP 8.5とComposerを実行できる。
-- [ ] **01-02 Laravelの初期配置** — コンテナ内のComposerでLaravel 13をリポジトリ直下に用意し、ホストのChromeから初期画面を開ける。
-- [ ] **01-03 MySQLの起動と環境変数** — MySQL 8.4 LTSを接続し、LaravelからComposeのサービス名でアクセスできる。DBデータをボリュームに保持し、設定例を `.env.example` に記載する。実際の接続情報とアプリキーはGitの対象から外す。
-- [ ] **01-04 フロントエンドのビルド** — コンテナ内のNode.js・npmでTailwind CSS 4をビルドし、Blade画面にスタイルが適用されることをChromeで確認する。
+- [x] **01-01 PHP・Composer環境** — Docker ComposeでPHP 8.5とComposerを実行できる。
+- [x] **01-02 Laravelの初期配置** — コンテナ内のComposerでLaravel 13をリポジトリ直下に用意し、ホストのChromeから初期画面を開ける。
+- [x] **01-03 MySQLの起動と環境変数** — MySQL 8.4 LTSを接続し、LaravelからComposeのサービス名でアクセスできる。DBデータをボリュームに保持し、設定例を `.env.example` に記載する。実際の接続情報とアプリキーはGitの対象から外す。
+- [x] **01-04 フロントエンドのビルド** — コンテナ内のNode.js・npmでTailwind CSS 4をビルドし、Blade画面にスタイルが適用されることをChromeで確認する。
 
 ### 02 DBとモデル
 
