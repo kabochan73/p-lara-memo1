@@ -13,7 +13,7 @@
         <form method="POST" action="{{ route('categories.store') }}" class="mt-3 space-y-2">
             @csrf
             <label for="category-name" class="block text-sm font-medium">カテゴリー名</label>
-            <input id="category-name" name="name" value="{{ old('name') }}" maxlength="30" required
+            <input id="category-name" name="name" value="{{ $errors->categoryCreation->has('name') ? old('name') : '' }}" maxlength="30" required
                 class="w-full rounded-md border border-slate-400 px-2 py-1.5 text-sm"
                 @error('name', 'categoryCreation') aria-invalid="true" aria-describedby="category-name-error" @enderror>
             @error('name', 'categoryCreation')
@@ -29,7 +29,7 @@
             <li class="rounded-md bg-blue-100 px-3 py-2 font-semibold text-blue-900">すべて</li>
             <li class="px-3 py-2">未分類</li>
             @foreach ($categories as $category)
-                <li class="wrap-break-word px-3 py-2">{{ $category->name }}</li>
+                <x-category-row :category="$category" />
             @endforeach
         </ul>
     </section>
