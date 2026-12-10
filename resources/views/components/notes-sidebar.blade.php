@@ -1,4 +1,4 @@
-@props(['categories'])
+@props(['categories', 'filter'])
 
 <aside class="flex w-56 shrink-0 flex-col border-r border-slate-200 bg-white p-5">
     <p class="font-semibold text-blue-800">quick memo</p>
@@ -26,10 +26,10 @@
     <section class="my-6" aria-labelledby="category-heading">
         <h2 id="category-heading" class="mb-2 text-sm font-semibold">カテゴリー</h2>
         <ul class="space-y-1 text-sm">
-            <li class="rounded-md bg-blue-100 px-3 py-2 font-semibold text-blue-900">すべて</li>
-            <li class="px-3 py-2">未分類</li>
+            <li><x-category-filter-link :active="$filter === null">すべて</x-category-filter-link></li>
+            <li><x-category-filter-link filter="uncategorized" :active="$filter === 'uncategorized'">未分類</x-category-filter-link></li>
             @foreach ($categories as $category)
-                <x-category-row :category="$category" />
+                <x-category-row :category="$category" :active="$filter === (string) $category->id" />
             @endforeach
         </ul>
     </section>

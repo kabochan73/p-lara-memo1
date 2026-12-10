@@ -12,15 +12,26 @@ class NoteController extends Controller
 {
     public function index(Request $request): View
     {
-        $notes = $request->user()->notes()
+        $user = $request->user();
+        $categories = $user->categories()->orderBy('name')->get();
+        $filter = $request->query('category');
+        $notes = $user->notes()
             ->with('category')
             ->latest('updated_at')
-            ->latest('id')
-            ->get();
+            ->latest('id');
+
+        if ($filter === 'uncategorized') {
+            $notes->whereNull('category_id');
+        } elseif ($filter !== null) {
+            abort_unless($categories->contains(fn ($category) => (string) $category->id === $filter), 404);
+
+            $notes->where('category_id', $filter);
+        }
 
         return view('notes.index', [
-            'notes' => $notes,
-            'categories' => $request->user()->categories()->orderBy('name')->get(),
+            'notes' => $notes->get(),
+            'categories' => $categories,
+            'filter' => $filter,
         ]);
     }
 
