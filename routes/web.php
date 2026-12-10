@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\NoteController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,5 +24,6 @@ Route::middleware('auth')->group(function () {
         ->can('update', 'note')->name('notes.update');
     Route::delete('/notes/{note}', [NoteController::class, 'destroy'])
         ->can('delete', 'note')->name('notes.destroy');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

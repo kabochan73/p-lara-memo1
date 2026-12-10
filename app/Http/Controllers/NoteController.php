@@ -18,7 +18,10 @@ class NoteController extends Controller
             ->latest('id')
             ->get();
 
-        return view('notes.index', ['notes' => $notes]);
+        return view('notes.index', [
+            'notes' => $notes,
+            'categories' => $request->user()->categories()->orderBy('name')->get(),
+        ]);
     }
 
     public function create(): View
