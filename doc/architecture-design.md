@@ -27,6 +27,8 @@
 | `compose.yaml` | リポジトリ直下に置くDocker Composeのサービス構成 |
 | `docker/` | 各コンテナのビルド設定 |
 
+Bladeコンポーネントは `resources/views/components/` の下で用途別に分ける。認証用は `auth/`、メモ用は `notes/`、カテゴリー用は `categories/`、複数の機能で使うものは `shared/` に置く。たとえば `components/notes/card.blade.php` は `<x-notes.card>` で呼び出す。
+
 ## 03 責務分離
 
 | 担当 | 役割 |

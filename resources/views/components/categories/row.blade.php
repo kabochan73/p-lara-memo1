@@ -8,9 +8,9 @@
 @endphp
 
 <li class="relative rounded-md">
-    <x-category-filter-link :filter="$category->id" :active="$active" class="pr-18">
+    <x-categories.filter-link :filter="$category->id" :active="$active" class="pr-18">
         {{ $category->name }}
-    </x-category-filter-link>
+    </x-categories.filter-link>
     <details @if ($hasError) open @endif>
         <summary aria-label="{{ $category->name }}の名前を変更"
             class="absolute right-9 top-1 grid size-7 cursor-pointer list-none place-items-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-blue-800">
@@ -38,8 +38,8 @@
         </svg>
     </button>
 
-    <x-delete-dialog :id="$deleteDialogId" :action="route('categories.destroy', $category)"
+    <x-shared.delete-dialog :id="$deleteDialogId" :action="route('categories.destroy', $category)"
         :title="$category->name.'を削除しますか？'">
         このカテゴリーと、所属するメモをすべて完全に削除します。
-    </x-delete-dialog>
+    </x-shared.delete-dialog>
 </li>

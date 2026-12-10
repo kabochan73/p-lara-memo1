@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="flex min-h-screen">
-        <x-notes-sidebar :categories="$categories" :filter="$filter" />
+        <x-notes.sidebar :categories="$categories" :filter="$filter" />
         <main class="min-w-0 flex-1 p-8">
             <h1 class="mb-6 text-2xl font-bold">メモ一覧</h1>
             @if (session('status'))
@@ -15,7 +15,7 @@
             @else
                 <div class="grid gap-4 lg:grid-cols-2">
                     @foreach ($notes as $note)
-                        <x-note-card :note="$note" />
+                        <x-notes.card :note="$note" />
                     @endforeach
                 </div>
             @endif

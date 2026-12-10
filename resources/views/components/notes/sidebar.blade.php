@@ -26,10 +26,10 @@
     <section class="my-6" aria-labelledby="category-heading">
         <h2 id="category-heading" class="mb-2 text-sm font-semibold">カテゴリー</h2>
         <ul class="space-y-1 text-sm">
-            <li><x-category-filter-link :active="$filter === null">すべて</x-category-filter-link></li>
-            <li><x-category-filter-link filter="uncategorized" :active="$filter === 'uncategorized'">未分類</x-category-filter-link></li>
+            <li><x-categories.filter-link :active="$filter === null">すべて</x-categories.filter-link></li>
+            <li><x-categories.filter-link filter="uncategorized" :active="$filter === 'uncategorized'">未分類</x-categories.filter-link></li>
             @foreach ($categories as $category)
-                <x-category-row :category="$category" :active="$filter === (string) $category->id" />
+                <x-categories.row :category="$category" :active="$filter === (string) $category->id" />
             @endforeach
         </ul>
     </section>
