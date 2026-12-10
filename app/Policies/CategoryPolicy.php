@@ -10,6 +10,16 @@ class CategoryPolicy
 {
     public function update(User $user, Category $category): Response
     {
+        return $this->checkOwnership($user, $category);
+    }
+
+    public function delete(User $user, Category $category): Response
+    {
+        return $this->checkOwnership($user, $category);
+    }
+
+    private function checkOwnership(User $user, Category $category): Response
+    {
         return $user->id === $category->user_id
             ? Response::allow()
             : Response::denyAsNotFound();

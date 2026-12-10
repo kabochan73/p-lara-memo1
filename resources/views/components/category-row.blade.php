@@ -4,15 +4,16 @@
     $errorBag = 'categoryRename'.$category->id;
     $inputId = 'category-name-'.$category->id;
     $hasError = $errors->getBag($errorBag)->has('name');
+    $deleteDialogId = 'delete-category-'.$category->id;
 @endphp
 
 <li class="relative rounded-md">
-    <x-category-filter-link :filter="$category->id" :active="$active" class="pr-10">
+    <x-category-filter-link :filter="$category->id" :active="$active" class="pr-18">
         {{ $category->name }}
     </x-category-filter-link>
     <details @if ($hasError) open @endif>
         <summary aria-label="{{ $category->name }}の名前を変更"
-            class="absolute right-1 top-1 grid size-7 cursor-pointer list-none place-items-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-blue-800">
+            class="absolute right-9 top-1 grid size-7 cursor-pointer list-none place-items-center rounded-md text-slate-600 hover:bg-blue-50 hover:text-blue-800">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4">
                 <path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z" />
             </svg>
@@ -30,4 +31,15 @@
             <button type="submit" class="rounded-md bg-blue-700 px-3 py-1.5 font-semibold text-white hover:bg-blue-800">保存</button>
         </form>
     </details>
+    <button type="button" command="show-modal" commandfor="{{ $deleteDialogId }}" aria-label="{{ $category->name }}を削除"
+        class="absolute right-1 top-1 grid size-7 cursor-pointer place-items-center rounded-md text-slate-600 hover:bg-red-50 hover:text-red-700">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+            <path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3m-5 3v7m4-7v7" />
+        </svg>
+    </button>
+
+    <x-delete-dialog :id="$deleteDialogId" :action="route('categories.destroy', $category)"
+        :title="$category->name.'を削除しますか？'">
+        このカテゴリーと、所属するメモをすべて完全に削除します。
+    </x-delete-dialog>
 </li>

@@ -33,4 +33,11 @@ class CategoryController extends Controller
 
         return to_route('notes.index')->with('status', 'カテゴリー名を変更しました');
     }
+
+    public function destroy(Category $category): RedirectResponse
+    {
+        $category->delete();
+
+        return to_route('notes.index')->with('status', 'カテゴリーを削除しました');
+    }
 }

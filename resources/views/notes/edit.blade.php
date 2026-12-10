@@ -23,19 +23,8 @@
             </button>
         </div>
 
-        <dialog id="delete-note" aria-labelledby="delete-note-title" class="m-auto w-full max-w-sm rounded-xl bg-white p-6 shadow-xl backdrop:bg-slate-900/40">
-            <h2 id="delete-note-title" class="text-lg font-bold">メモを削除しますか？</h2>
-            <p class="mt-2 text-sm text-slate-600">このメモを完全に削除します。</p>
-            <form method="POST" action="{{ route('notes.destroy', $note) }}" class="mt-6 flex justify-end gap-3">
-                @csrf
-                @method('DELETE')
-                <button type="button" command="close" commandfor="delete-note" autofocus class="rounded-md border border-slate-300 px-4 py-2 text-sm">
-                    キャンセル
-                </button>
-                <button type="submit" class="rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800">
-                    削除する
-                </button>
-            </form>
-        </dialog>
+        <x-delete-dialog id="delete-note" :action="route('notes.destroy', $note)" title="メモを削除しますか？">
+            このメモを完全に削除します。
+        </x-delete-dialog>
     </main>
 @endsection

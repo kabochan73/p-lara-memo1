@@ -27,5 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
     Route::patch('/categories/{category}', [CategoryController::class, 'update'])
         ->can('update', 'category')->name('categories.update');
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+        ->can('delete', 'category')->name('categories.destroy');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
