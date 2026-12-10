@@ -24,9 +24,11 @@ class NoteController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('notes.create');
+        return view('notes.create', [
+            'categories' => $request->user()->categories()->orderBy('name')->get(),
+        ]);
     }
 
     public function store(SaveNoteRequest $request): RedirectResponse
@@ -36,9 +38,12 @@ class NoteController extends Controller
         return to_route('notes.index')->with('status', 'メモを保存しました');
     }
 
-    public function edit(Note $note): View
+    public function edit(Request $request, Note $note): View
     {
-        return view('notes.edit', ['note' => $note]);
+        return view('notes.edit', [
+            'note' => $note,
+            'categories' => $request->user()->categories()->orderBy('name')->get(),
+        ]);
     }
 
     public function update(SaveNoteRequest $request, Note $note): RedirectResponse

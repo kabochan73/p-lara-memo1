@@ -47,6 +47,37 @@ class NoteCreationTest extends TestCase
         ]);
     }
 
+    public function test_作成画面で自分のカテゴリーだけを選んで保存できる(): void
+    {
+        $user = User::factory()->create();
+        $category = $user->categories()->create(['name' => '学習']);
+        User::factory()->create()->categories()->create(['name' => '別の人の仕事']);
+        $this->withoutVite()->actingAs($user);
+
+        $this->get(route('notes.create'))->assertOk()
+            ->assertSee('学習')->assertDontSee('別の人の仕事');
+        $this->post(route('notes.store'), ['title' => '復習', 'category_id' => $category->id])
+            ->assertRedirect(route('notes.index'));
+
+        $this->assertDatabaseHas('notes', [
+            'user_id' => $user->id,
+            'title' => '復習',
+            'category_id' => $category->id,
+        ]);
+    }
+
+    public function test_別のユーザーのカテゴリーではメモを作成できない(): void
+    {
+        $category = User::factory()->create()->categories()->create(['name' => '学習']);
+
+        $this->actingAs(User::factory()->create())->from(route('notes.create'))
+            ->post(route('notes.store'), ['title' => '復習', 'category_id' => $category->id])
+            ->assertRedirect(route('notes.create'))
+            ->assertSessionHasErrors('category_id');
+
+        $this->assertDatabaseCount('notes', 0);
+    }
+
     public function test_タイトルが空白だけならエラーと入力済みの本文を表示する(): void
     {
         $this->withoutVite()->actingAs(User::factory()->create());

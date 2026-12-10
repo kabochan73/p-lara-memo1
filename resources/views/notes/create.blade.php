@@ -8,7 +8,7 @@
 
         <form method="POST" action="{{ route('notes.store') }}" class="space-y-5 rounded-xl border border-slate-200 bg-white p-6">
             @csrf
-            <x-note-fields />
+            <x-note-fields :categories="$categories" />
 
             <div class="flex items-center justify-between gap-4">
                 <a href="{{ route('notes.index') }}" class="text-sm text-blue-800 underline">一覧へ戻る</a>

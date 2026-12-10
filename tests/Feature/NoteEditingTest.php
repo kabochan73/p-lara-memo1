@@ -61,6 +61,39 @@ class NoteEditingTest extends TestCase
         $this->assertDatabaseHas('notes', ['id' => $note->id, 'title' => '復習', 'body' => '保存済みの本文']);
     }
 
+    public function test_メモのカテゴリーを確認して変更し未分類に戻せる(): void
+    {
+        $user = User::factory()->create();
+        $category = $user->categories()->create(['name' => '学習']);
+        $otherCategory = $user->categories()->create(['name' => '仕事']);
+        $note = $user->notes()->create(['title' => '復習', 'category_id' => $category->id]);
+        $this->withoutVite()->actingAs($user);
+
+        $this->get(route('notes.edit', $note))->assertOk()
+            ->assertSee('value="'.$category->id.'" selected', false);
+        $this->patch(route('notes.update', $note), ['title' => '復習', 'category_id' => $otherCategory->id])
+            ->assertRedirect(route('notes.index'));
+        $this->assertDatabaseHas('notes', ['id' => $note->id, 'category_id' => $otherCategory->id]);
+
+        $this->patch(route('notes.update', $note), ['title' => '復習', 'category_id' => ''])
+            ->assertRedirect(route('notes.index'));
+        $this->assertDatabaseHas('notes', ['id' => $note->id, 'category_id' => null]);
+    }
+
+    public function test_別のユーザーのカテゴリーに変更できない(): void
+    {
+        $user = User::factory()->create();
+        $note = $user->notes()->create(['title' => '復習']);
+        $category = User::factory()->create()->categories()->create(['name' => '学習']);
+
+        $this->actingAs($user)->from(route('notes.edit', $note))
+            ->patch(route('notes.update', $note), ['title' => '更新案', 'category_id' => $category->id])
+            ->assertRedirect(route('notes.edit', $note))
+            ->assertSessionHasErrors('category_id');
+
+        $this->assertDatabaseHas('notes', ['id' => $note->id, 'title' => '復習', 'category_id' => null]);
+    }
+
     public function test_別のユーザーのメモと存在しないメモは編集できない(): void
     {
         $owner = User::factory()->create();
